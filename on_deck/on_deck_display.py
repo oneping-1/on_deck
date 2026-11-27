@@ -383,12 +383,13 @@ class OverviewHandler:
     def print_winter_arc(self):
 
         quotes = [
-            ["You can't do everything, but you can do", "anything"],
+            # ["You can't do everything, but you can do", "anything"],
             ["It won't happen overnight, but if you quit", "it won't happen at all"],
             ["Focus on improving, not proving", ""],
             ["A negative mind will never give you a", "positive life"],
-            ["It's not what your capable of, its what", "your willing to do"],
-            ["Don't put up a zero", ""]
+            # ["It's not what your capable of, its what", "your willing to do"],
+            ["Don't put up a zero", ""],
+            ["It's delusional until it works", ""]
         ]
 
         row = 1.5
