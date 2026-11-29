@@ -12,6 +12,7 @@ from datetime import datetime, timedelta, timezone
 import hashlib
 import pytz
 import redis
+import requests
 
 from at_bat import statsapi_plus as ssp
 from at_bat.scoreboard_data import ScoreboardData
@@ -341,10 +342,15 @@ class Fetcher:
         # self.redis.set('delay', delay)
         # self.redis.publish('delay', delay)
 
+        print('fetcher starting')
         self.initialize_games()
         threading.Thread(target=self.gamecast_fetcher.start, daemon=True).start()
         while True:
-            self.update_games()
+            try:
+                self.update_games()
+            except requests.RequestException as e:
+                print(f'MLB API error, retrying in 10s: {e}')
+                time.sleep(10)
 
 
 if __name__ == '__main__':

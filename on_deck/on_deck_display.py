@@ -25,6 +25,7 @@ from on_deck.gamecast import Gamecast
 from on_deck.matrix_loader import RGBMatrixOptions
 from on_deck.emulator_checker import is_emulator
 from on_deck.colors import Colors
+from on_deck.fonts import Fonts
 
 brightness_dict_2pwm = {0: 0, 1: 60, 2: 80, 3: 90}
 brightness_dict_3pwm = {0: 0, 1: 42, 2: 58, 3: 68, 4: 77, 5: 84, 6: 90, 7: 95}
@@ -379,6 +380,32 @@ class OverviewHandler:
         self.display_manager.swap_frame()
 
 
+    def print_winter_arc(self):
+
+        quotes = [
+            ["Don't put up a zero", ""],
+            ["It won't happen overnight, but if you quit", "it won't happen at all"],
+            ["A negative mind will never give you a", "positive life"],
+            ["You can't do everything, but you can do", "anything"]
+        ]
+
+        row = 1.5
+        row_height = 12
+
+        for s in quotes:
+            s1, s2 = s
+            self.display_manager.draw_text(Fonts.ter_u14b, 10, row_height*row, Colors.yellow, s1)
+            row += 1
+
+            if s2:
+                self.display_manager.draw_text(Fonts.ter_u14b, 10, row_height*row, Colors.yellow, s2)
+                row += 1
+
+            row += 1.4
+
+        self.display_manager.swap_frame()
+
+
     def print_gamecast_pages(self):
         """
         Cycles through all the pages of games when in the gamecast mode.
@@ -490,12 +517,19 @@ class OverviewHandler:
         """
         self._initialize_games()
         self.display_manager.clear_section(0, 0, 128, 256)
+
+        num_games = int(self.redis.get('num_games'))
+        if (0 == num_games):
+            self.print_winter_arc()
+
         mode = self.redis.get('mode')
         if mode == 'overview':
             self.print_overview()
 
         threading.Thread(target=self.pubsub_thread, daemon=True).start()
         while True:
+            if not self.games:
+                time.sleep(1)
             self.print_gamecast_pages()
 
 
@@ -520,7 +554,7 @@ class Scoreboard:
         """
 
         threading.Thread(target=self.overview_handler.start, daemon=True).start()
-        threading.Thread(target=self.gamecast_handler.start, daemon=True).start()
+        # threading.Thread(target=self.gamecast_handler.start, daemon=True).start()
 
         # Easy main thread that runs continuously
         self.time_handler.start()
