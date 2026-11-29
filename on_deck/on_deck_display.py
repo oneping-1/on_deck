@@ -380,32 +380,6 @@ class OverviewHandler:
         self.display_manager.swap_frame()
 
 
-    def print_winter_arc(self):
-
-        quotes = [
-            ["Don't put up a zero", ""],
-            ["It won't happen overnight, but if you quit", "it won't happen at all"],
-            ["A negative mind will never give you a", "positive life"],
-            ["You can't do everything, but you can do", "anything"]
-        ]
-
-        row = 1.5
-        row_height = 12
-
-        for s in quotes:
-            s1, s2 = s
-            self.display_manager.draw_text(Fonts.ter_u14b, 10, row_height*row, Colors.yellow, s1)
-            row += 1
-
-            if s2:
-                self.display_manager.draw_text(Fonts.ter_u14b, 10, row_height*row, Colors.yellow, s2)
-                row += 1
-
-            row += 1.4
-
-        self.display_manager.swap_frame()
-
-
     def print_gamecast_pages(self):
         """
         Cycles through all the pages of games when in the gamecast mode.
@@ -517,10 +491,6 @@ class OverviewHandler:
         """
         self._initialize_games()
         self.display_manager.clear_section(0, 0, 128, 256)
-
-        num_games = int(self.redis.get('num_games'))
-        if (0 == num_games):
-            self.print_winter_arc()
 
         mode = self.redis.get('mode')
         if mode == 'overview':
