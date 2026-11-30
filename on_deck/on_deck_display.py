@@ -383,7 +383,7 @@ class OverviewHandler:
     def print_winter_arc(self):
 
         quotes = [
-            ["It's delusional until it works", ""]
+            ["It's delusional until it works", ""],
             ["Don't put up a zero", ""],
             ["It won't happen overnight, but if you quit", "it won't happen at all"],
             ["A negative mind will never give you a", "positive life"],
