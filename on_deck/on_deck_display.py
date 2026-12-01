@@ -388,6 +388,7 @@ class OverviewHandler:
             ["It won't happen overnight, but if you quit", "it won't happen at all"],
             ["A negative mind will never give you a", "positive life"],
             ["You can't do everything, but you can do", "anything"],
+            ["Huss Huss Huss", ""],
         ]
 
         row = 1.5
